@@ -104,7 +104,6 @@ class TestZooTaxonomy(TransactionCase):
         self.assertEqual(animal.zookeeper_id, self.keeper)
         self.assertIn(animal, self.zone.animal_ids)
         self.assertEqual(self.zone.animal_count, 1)
-        self.assertFalse(animal.species)
 
     def test_reject_mismatched_animal_create_and_write(self):
         with self.assertRaises(ValidationError):

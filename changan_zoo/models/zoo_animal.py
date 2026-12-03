@@ -9,7 +9,6 @@ class ZooAnimal(models.Model):
     _order = "name, id"
 
     name = fields.Char(required=True, index=True, tracking=True)
-    species = fields.Char(string="Legacy Species", readonly=True, copy=False)
     category_id = fields.Many2one(
         "zoo.animal.category", string="Category", required=True, index=True,
         ondelete="restrict", tracking=True,
@@ -69,8 +68,6 @@ class ZooAnimal(models.Model):
     def _check_readonly_values(self, vals):
         if vals.keys() & {"zookeeper_id", "zookeeper_ids"}:
             raise ValidationError(_("Zookeepers are assigned on the living zone."))
-        if "species" in vals:
-            raise ValidationError(_("Select a configured category and species."))
 
     @api.model_create_multi
     def create(self, vals_list):
