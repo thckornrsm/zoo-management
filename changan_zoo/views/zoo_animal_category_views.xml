@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_zoo_animal_category_tree" model="ir.ui.view">
+        <field name="name">zoo.animal.category.tree</field>
+        <field name="model">zoo.animal.category</field>
+        <field name="arch" type="xml">
+            <tree js_class="zoo_resizable_list">
+                <field name="name"/>
+                <field name="species_count"/>
+                <field name="animal_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_zoo_animal_category_form" model="ir.ui.view">
+        <field name="name">zoo.animal.category.form</field>
+        <field name="model">zoo.animal.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zoo_animal_category_search" model="ir.ui.view">
+        <field name="name">zoo.animal.category.search</field>
+        <field name="model">zoo.animal.category</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zoo_animal_category" model="ir.actions.act_window">
+        <field name="name">Animal Categories</field>
+        <field name="res_model">zoo.animal.category</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_zoo_animal_category_search"/>
+    </record>
+</odoo>

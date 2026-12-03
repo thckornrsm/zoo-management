@@ -179,3 +179,36 @@ cython_debug/
 #  refer to https://docs.cursor.com/context/ignore-files
 .cursorignore
 .cursorindexingignore
+# Zoo development environment
+.venv311/
+.env.*
+!.env.example
+*.conf
+*.local.ini
+*.dump
+*.backup
+*.sql
+*.sql.gz
+*.pgdump
+*.tmp
+*.temp
+*.bak
+*.swp
+~$*
+filestore/
+filestore.zip
+
+# Third-party modules
+/odoo/
+/third_party/
+
+# Reviewer deployment artifacts (normally stored in Local AppData)
+/ChanganZooReview/
+/backups/
+*.dpapi
+.cloudflared/
+/cert.pem
+# Named Tunnel credentials use the tunnel UUID as the filename.
+/????????-????-????-????-????????????.json
+/tunnel.json
+/tunnel.lock

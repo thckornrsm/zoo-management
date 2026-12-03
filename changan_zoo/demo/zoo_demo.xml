@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="demo_position_safari" model="zoo.position">
+        <field name="name">Safari Zookeeper</field>
+    </record>
+    <record id="demo_position_reptile" model="zoo.position">
+        <field name="name">Reptile Zookeeper</field>
+    </record>
+    <record id="demo_position_bird" model="zoo.position">
+        <field name="name">Avian Zookeeper</field>
+    </record>
+
+    <record id="demo_zookeeper_safari" model="zoo.zookeeper">
+        <field name="name">Mara Reedvale</field>
+        <field name="position_id" ref="demo_position_safari"/>
+        <field name="age" eval="33"/>
+        <field name="monthly_salary" eval="3200"/>
+    </record>
+    <record id="demo_zookeeper_reptile" model="zoo.zookeeper">
+        <field name="name">Nico Mossgrove</field>
+        <field name="position_id" ref="demo_position_reptile"/>
+        <field name="age" eval="38"/>
+        <field name="monthly_salary" eval="3400"/>
+    </record>
+    <record id="demo_zookeeper_bird" model="zoo.zookeeper">
+        <field name="name">Tessa Wingfield</field>
+        <field name="position_id" ref="demo_position_bird"/>
+        <field name="age" eval="29"/>
+        <field name="monthly_salary" eval="3100"/>
+    </record>
+
+    <record id="demo_zone_safari" model="zoo.living.zone">
+        <field name="name">Safari Zone</field>
+        <field name="zookeeper_id" ref="demo_zookeeper_safari"/>
+        <field name="zookeeper_ids" eval="[Command.set([ref('demo_zookeeper_safari')])]"/>
+    </record>
+    <record id="demo_zone_reptile" model="zoo.living.zone">
+        <field name="name">Reptile Zone</field>
+        <field name="zookeeper_id" ref="demo_zookeeper_reptile"/>
+        <field name="zookeeper_ids" eval="[Command.set([ref('demo_zookeeper_reptile')])]"/>
+    </record>
+    <record id="demo_zone_bird" model="zoo.living.zone">
+        <field name="name">Tropical Bird Zone</field>
+        <field name="zookeeper_id" ref="demo_zookeeper_bird"/>
+        <field name="zookeeper_ids" eval="[Command.set([ref('demo_zookeeper_bird')])]"/>
+    </record>
+
+    <record id="demo_species_lion" model="zoo.species">
+        <field name="name">Lion</field>
+        <field name="category_id" ref="category_mammals"/>
+    </record>
+    <record id="demo_species_giraffe" model="zoo.species">
+        <field name="name">Giraffe</field>
+        <field name="category_id" ref="category_mammals"/>
+    </record>
+    <record id="demo_species_plains_zebra" model="zoo.species">
+        <field name="name">Plains Zebra</field>
+        <field name="category_id" ref="category_mammals"/>
+    </record>
+    <record id="demo_species_bearded_dragon" model="zoo.species">
+        <field name="name">Bearded Dragon</field>
+        <field name="category_id" ref="category_reptiles"/>
+    </record>
+    <record id="demo_species_corn_snake" model="zoo.species">
+        <field name="name">Corn Snake</field>
+        <field name="category_id" ref="category_reptiles"/>
+    </record>
+    <record id="demo_species_african_spurred_tortoise" model="zoo.species">
+        <field name="name">African Spurred Tortoise</field>
+        <field name="category_id" ref="category_reptiles"/>
+    </record>
+    <record id="demo_species_scarlet_macaw" model="zoo.species">
+        <field name="name">Scarlet Macaw</field>
+        <field name="category_id" ref="category_birds"/>
+    </record>
+    <record id="demo_species_keel_billed_toucan" model="zoo.species">
+        <field name="name">Keel-billed Toucan</field>
+        <field name="category_id" ref="category_birds"/>
+    </record>
+
+    <record id="demo_animal_basil" model="zoo.animal">
+        <field name="name">Basil</field>
+        <field name="category_id" ref="category_mammals"/>
+        <field name="species_id" ref="demo_species_lion"/>
+        <field name="age" eval="7"/>
+        <field name="zone_id" ref="demo_zone_safari"/>
+    </record>
+    <record id="demo_animal_fern" model="zoo.animal">
+        <field name="name">Fern</field>
+        <field name="category_id" ref="category_mammals"/>
+        <field name="species_id" ref="demo_species_giraffe"/>
+        <field name="age" eval="10"/>
+        <field name="zone_id" ref="demo_zone_safari"/>
+    </record>
+    <record id="demo_animal_milo" model="zoo.animal">
+        <field name="name">Milo</field>
+        <field name="category_id" ref="category_mammals"/>
+        <field name="species_id" ref="demo_species_plains_zebra"/>
+        <field name="age" eval="0"/>
+        <field name="zone_id" ref="demo_zone_safari"/>
+    </record>
+    <record id="demo_animal_ember" model="zoo.animal">
+        <field name="name">Ember</field>
+        <field name="category_id" ref="category_reptiles"/>
+        <field name="species_id" ref="demo_species_bearded_dragon"/>
+        <field name="age" eval="4"/>
+        <field name="zone_id" ref="demo_zone_reptile"/>
+    </record>
+    <record id="demo_animal_opal" model="zoo.animal">
+        <field name="name">Opal</field>
+        <field name="category_id" ref="category_reptiles"/>
+        <field name="species_id" ref="demo_species_corn_snake"/>
+        <field name="age" eval="6"/>
+        <field name="zone_id" ref="demo_zone_reptile"/>
+    </record>
+    <record id="demo_animal_moss" model="zoo.animal">
+        <field name="name">Moss</field>
+        <field name="category_id" ref="category_reptiles"/>
+        <field name="species_id" ref="demo_species_african_spurred_tortoise"/>
+        <field name="age" eval="26"/>
+        <field name="zone_id" ref="demo_zone_reptile"/>
+    </record>
+    <record id="demo_animal_aurora" model="zoo.animal">
+        <field name="name">Aurora</field>
+        <field name="category_id" ref="category_birds"/>
+        <field name="species_id" ref="demo_species_scarlet_macaw"/>
+        <field name="age" eval="9"/>
+        <field name="zone_id" ref="demo_zone_bird"/>
+    </record>
+    <record id="demo_animal_pippin" model="zoo.animal">
+        <field name="name">Pippin</field>
+        <field name="category_id" ref="category_birds"/>
+        <field name="species_id" ref="demo_species_keel_billed_toucan"/>
+        <field name="age" eval="3"/>
+        <field name="zone_id" ref="demo_zone_bird"/>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="responsibility_animal_feeding" model="zoo.responsibility">
+        <field name="name">Animal Feeding</field>
+    </record>
+    <record id="responsibility_food_preparation" model="zoo.responsibility">
+        <field name="name">Food Preparation</field>
+    </record>
+    <record id="responsibility_health_monitoring" model="zoo.responsibility">
+        <field name="name">Health Monitoring</field>
+    </record>
+    <record id="responsibility_enclosure_cleaning" model="zoo.responsibility">
+        <field name="name">Enclosure Cleaning</field>
+    </record>
+    <record id="responsibility_equipment_inspection" model="zoo.responsibility">
+        <field name="name">Equipment Inspection</field>
+    </record>
+    <record id="responsibility_behavior_monitoring" model="zoo.responsibility">
+        <field name="name">Behavior Monitoring</field>
+    </record>
+    <record id="responsibility_animal_enrichment" model="zoo.responsibility">
+        <field name="name">Animal Enrichment</field>
+    </record>
+    <record id="responsibility_record_management" model="zoo.responsibility">
+        <field name="name">Record Management</field>
+    </record>
+    <record id="responsibility_zone_supervision" model="zoo.responsibility">
+        <field name="name">Zone Supervision</field>
+    </record>
+</odoo>

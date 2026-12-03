@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo noupdate="1">
+    <record id="category_mammals" model="zoo.animal.category">
+        <field name="name">Mammals</field>
+    </record>
+    <record id="category_birds" model="zoo.animal.category">
+        <field name="name">Birds</field>
+    </record>
+    <record id="category_reptiles" model="zoo.animal.category">
+        <field name="name">Reptiles</field>
+    </record>
+    <record id="category_amphibians" model="zoo.animal.category">
+        <field name="name">Amphibians</field>
+    </record>
+    <record id="category_fish" model="zoo.animal.category">
+        <field name="name">Fish</field>
+    </record>
+    <record id="category_invertebrates" model="zoo.animal.category">
+        <field name="name">Invertebrates</field>
+    </record>
+</odoo>

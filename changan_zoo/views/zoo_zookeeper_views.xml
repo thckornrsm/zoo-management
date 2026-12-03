@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_zoo_zookeeper_tree" model="ir.ui.view">
+        <field name="name">zoo.zookeeper.tree</field>
+        <field name="model">zoo.zookeeper</field>
+        <field name="arch" type="xml">
+            <tree js_class="zoo_resizable_list">
+                <field name="name"/>
+                <field name="position_id"/>
+                <field name="responsibility_ids" widget="many2many_tags"/>
+                <field name="age"/>
+                <field name="zone_count"/>
+                <field name="animal_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_zoo_zookeeper_form" model="ir.ui.view">
+        <field name="name">zoo.zookeeper.form</field>
+        <field name="model">zoo.zookeeper</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_zones" type="object" class="oe_stat_button"
+                                icon="fa-map-marker" invisible="not id">
+                            <field name="zone_count" widget="statinfo" string="Living Zones"/>
+                        </button>
+                        <button name="action_view_animals" type="object" class="oe_stat_button"
+                                icon="fa-paw" invisible="not id">
+                            <field name="animal_count" widget="statinfo" string="Animals"/>
+                        </button>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Zookeeper name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="position_id" options="{'no_create': True}"/>
+                            <field name="responsibility_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"/>
+                            <field name="age"/>
+                        </group>
+                        <group string="Salary">
+                            <field name="monthly_salary"/>
+                            <field name="currency_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="zones" string="Living Zones">
+                            <field name="zone_ids" readonly="True">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="animal_count"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zoo_zookeeper_kanban" model="ir.ui.view">
+        <field name="name">zoo.zookeeper.kanban</field>
+        <field name="model">zoo.zookeeper</field>
+        <field name="arch" type="xml">
+            <kanban quick_create="false" records_draggable="false">
+                <field name="id"/>
+                <field name="image_1920"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record_has_image_fill">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('zoo.zookeeper', 'image_1920', record.id.raw_value)"
+                                     alt="Zookeeper picture"/>
+                            </div>
+                            <div class="oe_kanban_details">
+                                <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                <ul>
+                                    <li><field name="position_id"/></li>
+                                    <li><field name="responsibility_ids" widget="many2many_tags"/></li>
+                                    <li>Living zones <field name="zone_count"/></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_zoo_zookeeper_search" model="ir.ui.view">
+        <field name="name">zoo.zookeeper.search</field>
+        <field name="model">zoo.zookeeper</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="position_id"/>
+                <field name="responsibility_ids"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_zoo_zookeeper_team_tree" model="ir.ui.view">
+        <field name="name">zoo.zookeeper.team.tree</field>
+        <field name="model">zoo.zookeeper</field>
+        <field name="priority" eval="32"/>
+        <field name="arch" type="xml">
+            <tree js_class="zoo_resizable_list" create="false">
+                <field name="name"/>
+                <field name="position_id"/>
+                <field name="responsibility_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_zoo_zookeeper" model="ir.actions.act_window">
+        <field name="name">Zookeepers</field>
+        <field name="res_model">zoo.zookeeper</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="view_zoo_zookeeper_search"/>
+    </record>
+</odoo>

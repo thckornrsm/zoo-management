@@ -1,0 +1,33 @@
+{
+    "name": "Zoo Management",
+    "version": "17.0.1.2.0",
+    "category": "Operations/Zoo Management",
+    "summary": "Manage zoo animals, living zones, and zookeepers",
+    "license": "Other proprietary",
+    "depends": ["base", "mail", "web"],
+    "assets": {
+        "web.assets_backend": [
+            "changan_zoo/static/src/js/zookeeper_tags.js",
+            "changan_zoo/static/src/js/list_resize.js",
+            "changan_zoo/static/src/css/list_resize.css",
+        ],
+    },
+    "data": [
+        "security/zoo_groups.xml",
+        "security/ir.model.access.csv",
+        "data/zoo_animal_category_data.xml",
+        "data/zoo_responsibility_data.xml",
+        "views/zoo_position_views.xml",
+        "views/zoo_responsibility_views.xml",
+        "views/zoo_animal_category_views.xml",
+        "views/zoo_species_views.xml",
+        "views/zoo_animal_views.xml",
+        "views/zoo_living_zone_views.xml",
+        "views/zoo_zookeeper_views.xml",
+        "views/zoo_menus.xml",
+    ],
+    "demo": ["demo/zoo_demo.xml"],
+    "application": True,
+    "installable": True,
+    "auto_install": False,
+}

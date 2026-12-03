@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <menuitem id="menu_zoo_root" name="Zoo Management" action="action_zoo_animal"
+              web_icon="changan_zoo,static/description/icon.png" sequence="40"
+              groups="group_zoo_user_full"/>
+
+    <menuitem id="menu_zoo_animals" name="Animals" parent="menu_zoo_root"
+              action="action_zoo_animal" sequence="10"
+              groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_living_zones" name="Living Zones" parent="menu_zoo_root"
+              action="action_zoo_living_zone" sequence="20"
+              groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_zookeepers" name="Zookeepers" parent="menu_zoo_root"
+              action="action_zoo_zookeeper" sequence="30"
+              groups="group_zoo_user_full"/>
+
+    <menuitem id="menu_zoo_configuration" name="Configuration" parent="menu_zoo_root"
+              sequence="40" groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_animal_categories" name="Animal Categories" parent="menu_zoo_configuration"
+              action="action_zoo_animal_category" sequence="10" groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_species" name="Species" parent="menu_zoo_configuration"
+              action="action_zoo_species" sequence="20" groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_positions" name="Positions" parent="menu_zoo_configuration"
+              action="action_zoo_position" sequence="30" groups="group_zoo_user_full"/>
+    <menuitem id="menu_zoo_responsibilities" name="Responsibilities" parent="menu_zoo_configuration"
+              action="action_zoo_responsibility" sequence="40" groups="group_zoo_user_full"/>
+</odoo>

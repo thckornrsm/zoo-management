@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_zoo_animal_full,Zoo Animal,model_zoo_animal,group_zoo_user_full,1,1,1,1
+access_zoo_living_zone_full,Zoo Living Zone,model_zoo_living_zone,group_zoo_user_full,1,1,1,1
+access_zoo_zookeeper_full,Zoo Zookeeper,model_zoo_zookeeper,group_zoo_user_full,1,1,1,1
+access_zoo_animal_category_full,Zoo Animal Category,model_zoo_animal_category,group_zoo_user_full,1,1,1,1
+access_zoo_species_full,Zoo Species,model_zoo_species,group_zoo_user_full,1,1,1,1
+access_zoo_position_full,Zoo Position,model_zoo_position,group_zoo_user_full,1,1,1,1
+access_zoo_responsibility_full,Zoo Responsibility,model_zoo_responsibility,group_zoo_user_full,1,1,1,1

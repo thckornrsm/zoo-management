@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_zoo_living_zone_tree" model="ir.ui.view">
+        <field name="name">zoo.living.zone.tree</field>
+        <field name="model">zoo.living.zone</field>
+        <field name="arch" type="xml">
+            <tree js_class="zoo_resizable_list">
+                <field name="name"/>
+                <field name="zookeeper_id"/>
+                <field name="animal_count"/>
+                <field name="zookeeper_count"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_zoo_living_zone_form" model="ir.ui.view">
+        <field name="name">zoo.living.zone.form</field>
+        <field name="model">zoo.living.zone</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_animals" type="object" class="oe_stat_button"
+                                icon="fa-paw" invisible="not id">
+                            <field name="animal_count" widget="statinfo" string="Animals"/>
+                        </button>
+                        <button name="action_view_zookeepers" type="object" class="oe_stat_button"
+                                icon="fa-users" invisible="not id">
+                            <field name="zookeeper_count" widget="statinfo" string="Zookeepers"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Living zone name"/></h1>
+                    </div>
+                    <group>
+                        <field name="zookeeper_id" domain="[('id', 'in', zookeeper_ids)]"
+                               options="{'no_create': True}"/>
+                        <field name="zookeeper_ids" widget="zoo_zookeeper_tags" options="{'no_create': True}"/>
+                    </group>
+                    <button name="action_add_animal" type="object" string="Add Animal"
+                            class="btn-secondary mb-2" invisible="not id"/>
+                    <notebook>
+                        <page name="animals" string="Animals">
+                            <field name="animal_ids" readonly="True">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="category_id"/>
+                                    <field name="species_id"/>
+                                    <field name="age"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_zoo_living_zone_search" model="ir.ui.view">
+        <field name="name">zoo.living.zone.search</field>
+        <field name="model">zoo.living.zone</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="zookeeper_id"/>
+                <field name="zookeeper_ids"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_zookeeper" string="Lead Zookeeper"
+                            context="{'group_by': 'zookeeper_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_zoo_living_zone" model="ir.actions.act_window">
+        <field name="name">Living Zones</field>
+        <field name="res_model">zoo.living.zone</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_zoo_living_zone_search"/>
+    </record>
+</odoo>
